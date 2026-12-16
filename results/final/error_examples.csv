@@ -1,0 +1,13 @@
+id,label,changed,word_clean,word_typo,char_clean,char_typo
+4,ham,True,ham,ham,ham,ham
+43,spam,True,spam,ham,spam,ham
+115,spam,True,spam,ham,spam,spam
+192,spam,True,ham,ham,ham,ham
+350,spam,True,spam,spam,ham,ham
+369,spam,True,spam,spam,spam,spam
+416,spam,True,ham,ham,spam,ham
+417,ham,True,ham,spam,ham,ham
+475,spam,True,ham,spam,ham,ham
+488,spam,True,spam,spam,spam,ham
+1197,spam,True,spam,ham,ham,ham
+2379,spam,True,spam,spam,ham,spam

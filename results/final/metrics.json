@@ -1,0 +1,112 @@
+{
+  "word": {
+    "clean": {
+      "macro_f1": 0.9048001985604368,
+      "spam_precision": 1.0,
+      "spam_recall": 0.7114093959731543,
+      "confusion_matrix": [
+        [
+          966,
+          0
+        ],
+        [
+          43,
+          106
+        ]
+      ]
+    },
+    "typo": {
+      "macro_f1": 0.629346064951144,
+      "spam_precision": 0.7894736842105263,
+      "spam_recall": 0.20134228187919462,
+      "confusion_matrix": [
+        [
+          958,
+          8
+        ],
+        [
+          119,
+          30
+        ]
+      ]
+    },
+    "fit_cpu_seconds": 0.296875,
+    "predict_cpu_seconds": 0.125,
+    "features": 9558,
+    "clean_to_typo_drop": 0.27545413360929283
+  },
+  "char": {
+    "clean": {
+      "macro_f1": 0.8892389345367335,
+      "spam_precision": 1.0,
+      "spam_recall": 0.6711409395973155,
+      "confusion_matrix": [
+        [
+          966,
+          0
+        ],
+        [
+          49,
+          100
+        ]
+      ]
+    },
+    "typo": {
+      "macro_f1": 0.6336815822327354,
+      "spam_precision": 1.0,
+      "spam_recall": 0.19463087248322147,
+      "confusion_matrix": [
+        [
+          966,
+          0
+        ],
+        [
+          120,
+          29
+        ]
+      ]
+    },
+    "fit_cpu_seconds": 1.171875,
+    "predict_cpu_seconds": 0.46875,
+    "features": 29616,
+    "clean_to_typo_drop": 0.2555573523039981
+  },
+  "perturbed_gap": 0.004335517281591428,
+  "clean_gap": -0.01556126402370328,
+  "success": false,
+  "paired_group_bootstrap_95": [
+    -0.06468781120794936,
+    0.07330368153027912
+  ],
+  "changed_by_class": {
+    "ham": {
+      "total": 966,
+      "changed": 942
+    },
+    "spam": {
+      "total": 149,
+      "changed": 149
+    }
+  },
+  "split_sizes": {
+    "train": 3344,
+    "dev": 1115,
+    "test": 1115
+  },
+  "environment": {
+    "python": "3.12.0",
+    "sklearn": "1.8.0",
+    "hardware": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "data_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "config": {
+    "seed": 42,
+    "min_df": 2,
+    "C": 1.0,
+    "threshold": 0.5,
+    "bootstrap_runs": 2000
+  }
+}
