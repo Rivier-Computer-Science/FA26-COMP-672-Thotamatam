@@ -1,0 +1,67 @@
+project: "Do character n-grams make SMS spam filters more robust to typos?"
+dataset:
+  name: UCI SMS Spam Collection
+  source: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+  download_url: https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip
+  license: CC BY 4.0
+  path: data/SMSSpamCollection
+  encoding: utf-8
+  delimiter: "\t"
+  labels: [ham, spam]
+split:
+  method: StratifiedGroupKFold
+  seed: 42
+  shuffle: true
+  folds: 5
+  test_fold_zero_based: 0
+  development_fold_zero_based: 1
+  training_folds_zero_based: [2, 3, 4]
+  target_fractions: {train: 0.6, dev: 0.2, test: 0.2}
+  group_normalization: lowercase, replace digit runs with 0, replace punctuation and underscores with spaces, collapse whitespace
+representation:
+  shared:
+    lowercase: true
+    min_df: 2
+    use_idf: true
+    smooth_idf: true
+    sublinear_tf: false
+    norm: l2
+  word:
+    analyzer: word
+    ngram_range: [1, 2]
+    token_pattern: '(?u)\b\w\w+\b'
+  char:
+    analyzer: char_wb
+    ngram_range: [3, 5]
+classifier:
+  type: LogisticRegression
+  penalty: l2
+  C: 1.0
+  solver: liblinear
+  random_state: 42
+  max_iter: 1000
+  class_weight: null
+  spam_threshold: 0.5
+perturbation:
+  word_pattern: '[A-Za-z]{4,}'
+  rule: first unequal adjacent internal letter pair in every eligible word
+  preserve_first_and_last_letters: true
+  compare_letters_case_insensitively: true
+  training_condition: clean
+evaluation:
+  primary_metric: perturbed_macro_f1
+  labels: [ham, spam]
+  zero_division: 0
+  metrics: [macro_f1, spam_precision, spam_recall, confusion_matrix]
+  minimum_perturbed_gain: 0.03
+  maximum_clean_loss: 0.02
+  bootstrap:
+    unit: normalized_message_group
+    paired: true
+    repetitions: 2000
+    seed: 42
+    percentile_bounds: [0.025, 0.975]
+  runtime: process_cpu_seconds
+outputs:
+  development: results/development
+  final: results/final
