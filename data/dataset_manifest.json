@@ -1,0 +1,24 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+  "sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "messages": 5574,
+  "class_counts": {
+    "ham": 4827,
+    "spam": 747
+  },
+  "unique_templates": 5100,
+  "splits": {
+    "train": {
+      "ham": 2896,
+      "spam": 448
+    },
+    "dev": {
+      "ham": 965,
+      "spam": 150
+    },
+    "test": {
+      "ham": 966,
+      "spam": 149
+    }
+  }
+}
