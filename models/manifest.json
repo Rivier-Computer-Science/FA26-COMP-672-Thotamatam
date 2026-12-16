@@ -1,0 +1,16 @@
+{
+  "dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "scikit_learn": "1.8.0",
+  "models": {
+    "word": {
+      "file": "word.joblib",
+      "sha256": "8132404dd84a64c8adb36862ed0b8961f4adfafce4be0643dab4987a7629bb71",
+      "features": 9558
+    },
+    "char": {
+      "file": "char.joblib",
+      "sha256": "093360fd005a1e887d455ad770d76077f5cc408ee831f2696ae318454a8889cb",
+      "features": 29616
+    }
+  }
+}
